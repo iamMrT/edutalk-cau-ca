@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Câu cá điền chữ - EduTalk Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800;900&display=swap" rel=stylesheet>
+<style>*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{font-family:"Be Vietnam Pro",sans-serif;background:#0b6fa4;color:#12303f;position:relative;user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%}#tu{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);background:#fffdf4;border-radius:.32em;padding:.08em .5em .14em;font-weight:900;font-size:min(13vw,12.5vh);white-space:nowrap;box-shadow:0 .06em 0 #0b3d5a55;line-height:1.35}
+#tu b{display:inline-block;min-width:.8em;text-align:center;border-bottom:.07em dashed #e0711c;line-height:1.05;color:#e0711c}#tu.dung b{color:#14873f;border-color:#0000;min-width:0}#tu.sai b{color:#d22c2c}
+#so{position:absolute;left:3%;bottom:3%;background:#fffdf4e6;padding:.25em .6em;border-radius:.4em;color:#12303f;font-weight:800;font-size:max(18px,3.2vh)}@media(max-width:700px) and (orientation:portrait){#so{bottom:calc(3% + 58px)}}#nut{position:absolute;right:3%;bottom:3%;display:flex;gap:10px}
+button{font:800 max(16px,2.7vh) "Be Vietnam Pro",sans-serif;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:#ffd23f;color:#12303f;cursor:pointer}button:focus-visible,.ca:focus-visible{outline:5px solid #fff}.ca{cursor:pointer;outline-offset:6px}
+.lop{position:absolute;inset:0;background:#062a40c9;display:none;align-items:center;justify-content:center;padding:16px}.lop>div{background:#fffdf4;border-radius:22px;padding:26px;width:min(640px,100%);max-height:100%;overflow:auto;text-align:left}
+.lop h1{font-size:clamp(26px,5vh,48px);font-weight:900}.lop p{font-weight:600;font-size:17px;margin:8px 0}.lop textarea,.lop input{width:100%;font:600 20px "Be Vietnam Pro",sans-serif;padding:10px;border:2px solid #9bb6c4;border-radius:10px}.lop textarea{height:34vh}.lop button{margin-top:14px;width:100%}#loi{color:#c02323}</style>
+<svg id=c></svg><div id=tu></div><div id=so></div><div id=nut><button id=doi>Đổi bài</button><button id=lai>Chơi lại</button></div>
+<div class=lop id=d><div><h1>Dán bài của lớp mình</h1><p>Mỗi dòng một câu. Viết chữ cần điền trong ngoặc vuông, ví dụ: hoa [s]en</p><textarea id=ds></textarea><p>Hai con cá mang chữ:</p><input id=cap placeholder="s x"><p id=loi></p><button id=xong>Xong, chơi luôn</button></div></div>
+<div class=lop id=k><div style="text-align:center"><h1 id=kq></h1><p id=kq2></p><button id=nua>Chơi lại</button></div></div>
+<script>
+const $=x=>document.querySelector(x),MAU=['hoa [s]en','[x]e đạp','quyển [s]ách','mùa [x]uân','ngôi [s]ao','màu [x]anh','dòng [s]ông','quả [x]oài'];
+const VIDEO=location.hash=='#video',em=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
+let S={L:MAU,cap:['s','x'],i:0,pha:'doi',t0:0,chon:0,dau:0};
+const dap=()=>S.L[S.i].match(/\[(.+?)\]/)[1],ben=()=>(S.i*5+1)%3?0:1;// ca nao o ben trai
+const chu=k=>S.cap[(k+ben())%2];
+const an=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ca(x,y,r,mau,dam,ch,quay,k,xoay=0){return`<g class=ca data-k=${k} ${k<2?`tabindex=0 role=button aria-label="chữ ${an(ch)}"`:''} transform="translate(${x} ${y}) rotate(${xoay}) scale(${r})"><g transform="scale(${quay} 1)"><path d="M-78 0Q-128-62-150-54Q-136 0-150 54Q-128 62-78 0Z" fill="${dam}"/><path d="M-30-62Q10-112 46-60Z" fill="${dam}"/><ellipse rx=106 ry=72 fill="${mau}"/><path d="M-20 58Q4 92 34 58Z" fill="${dam}"/><path d="M62-54Q40 0 62 54" fill=none stroke="${dam}" stroke-width=5 /><circle cx=80 cy=-20 r=13 fill="#fff"/><circle cx=84 cy=-19 r=7 fill="#12303f"/><path d="M103 14Q90 26 78 22" fill=none stroke="#12303f" stroke-width=5 stroke-linecap=round /></g><g transform="translate(${-22*quay} 0) rotate(${-xoay})"><circle r=52 fill="#fffdf4"/><text x=0 y=${ch.length>1?21:26} font-size=${ch.length>1?58:84} font-weight=900 text-anchor=middle fill="#12303f">${an(ch)}</text></g></g>`}
+function ve(t){const w=innerWidth,h=innerHeight,W=w<h?1000:1000*w/h,H=w<h?1000*h/w:1000,B=H*.45,X=W/2,q=S.pha=='doi'?0:t-S.t0,r=Math.min(1.45,W/720),sau=B+(H-B)*.52;
+let o=`<rect width=${W} height=${B+9} fill="#bfe8f7"/><circle cx=${W*.88} cy=${H*.13} r=48 fill="#ffd23f"/>`;
+for(const[a,b,s]of[[.1,.16,1],[.8,.27,.8]]){const m=(a*W+t*7)%(W+240)-120;o+=`<g fill="#fff" transform="translate(${m} ${b*H}) scale(${s})"><ellipse rx=78 ry=26 /><circle cx=-22 cy=-20 r=30 /><circle cx=22 cy=-28 r=37 /></g>`}
+const song=(y,bd,f,v)=>{let p=`M-40 ${H}V${y}`;for(let x=-40;x<=W+60;x+=20)p+=`L${x} ${(y+bd*Math.sin(x/62+t*v)).toFixed(1)}`;return`<path d="${p}V${H}Z" fill="${f}"/>`};
+o+=song(B-10,9,'#4db7dd',1.1);
+const lac=1.6*Math.sin(t*1.5),nh=4*Math.sin(t*1.7);
+// thuyen + meo cau ca
+const G=q>1.35&&S.pha=='dung'?1:0;
+o+=`<g transform="translate(${X-205} ${B-2+nh}) rotate(${lac})"><g transform="translate(-20 -74)"><path d="M-54 62Q-58-18 0-22Q58-18 54 62Z" fill="#f0902f"/><path d="M-22 62Q-26 8 0 6Q26 8 22 62Z" fill="#fff1da"/><circle cy=-54 r=47 fill="#f0902f"/><path d="M-43-74L-41-118L-12-97ZM43-74L41-118L12-97Z" fill="#f0902f"/><path d="M-30-84Q0-100 30-84" stroke="#c9691a" stroke-width=7 fill=none /><ellipse cy=-38 rx=24 ry=17 fill="#fff1da"/>${G?'<path d="M-26-58q8-11 16 0M10-58q8-11 16 0" stroke="#12303f" stroke-width=6 fill=none stroke-linecap=round />':'<circle cx=-17 cy=-58 r=6.5 fill="#12303f"/><circle cx=17 cy=-58 r=6.5 fill="#12303f"/>'}<path d="M-6-46h12l-6 7Z" fill="#d2564a"/><path d="M-9-33q9 8 18 0" stroke="#12303f" stroke-width=4 fill=none stroke-linecap=round /><path d="M34 16Q62 26 78 4" stroke="#f0902f" stroke-width=24 stroke-linecap=round fill=none /></g><path d="M-150-26H130Q112 48 66 52H-92Q-136 48-150-26Z" fill="#c23b2e"/><path d="M-150-26H130L126-6H-145Z" fill="#fffdf4"/><path d="M52-58L205-168" stroke="#6d4321" stroke-width=10 stroke-linecap=round /></g>`;
+for(let n=0;n<Math.min(5,S.dau);n++)o+=`<g transform="translate(${X-318+n*34} ${B-34+nh}) rotate(-90) scale(.3)">${ca(0,0,1,n%2?'#ff8a5c':'#ffd23f',n%2?'#d85a2b':'#dba100','',1,9)}</g>`;
+const kx=X,ky=B-168+nh;
+const vt=k=>{const l=k?1:-1;return[X+l*Math.min(W*.25,430)+16*Math.sin(t*.9+k*2),sau+k*26+13*Math.sin(t*1.6+k*3)]};
+let mx=kx,my=B+70+8*Math.sin(t*2);const F=[0,1].map(k=>{let[x,y]=vt(k),g=k?-1:1,ro=3*Math.sin(t*1.6+k),op=1;
+if(S.pha=='dung'&&k==S.chon){const a=em(q/.4),mo=x+g*98*r,bk=y+14*r-14;if(q<.4){mx=kx+(mo-kx)*a;my=B+70+(bk-B-70)*a}else{const b=em((q-.4)/.95);const ex=X+10,ey=B-20;x=x+(ex-x)*b;y=y+(ey+110*r-y)*b;ro=-g*80*b;const c=Math.cos(ro*Math.PI/180),s=Math.sin(ro*Math.PI/180);mx=x+(98*g*c-14*s)*r;my=y+(98*g*s+14*c)*r-14;if(q>1.5)op=1-em((q-1.5)/.4)}}
+else if(S.pha=='dung'){x+=(k?1:-1)*em((q-.3)/1.2)*W*.6;g=k?1:-1}
+if(S.pha=='sai'&&k==S.chon){x+=22*Math.sin(q*26)*Math.max(0,1-q/.9)}
+if(S.pha=='doi'){const a=em((t-S.t0)/.7);x+=(k?1:-1)*(1-a)*W*.55}
+return`<g opacity=${op}>${ca(x,y,r,k?'#ff8a5c':'#ffd23f',k?'#d85a2b':'#dba100',chu(k),g,k,ro)}</g>`});
+o+=song(B+22,8,'#1a8fc0',-.9)+song(B+(H-B)*.45,9,'#1480b0',.6)+song(H*.93,7,'#e8cd8d',0);
+for(let n=0;n<9;n++){const y=((n*.137+t*.05*(1+n%3*.3))%1);o+=`<circle cx=${W*((n*.31+.07)%1)+8*Math.sin(t*2+n)} cy=${H*.92-y*(H*.92-B-50)} r=${6+n%3*4} fill=none stroke="#fff" stroke-opacity=.45 stroke-width=3 />`}
+for(const n of[.06,.17,.86,.95])o+=`<path d="M${W*n} ${H*.96}q${-22+6*Math.sin(t+n*9)} -50 0-92t${8*Math.sin(t+n*9)} -84" stroke="#2f9d62" stroke-width=17 stroke-linecap=round fill=none />`;
+o+=F.join('')+`<path d="M${kx} ${ky}Q${(kx+mx)/2} ${(ky+my)/2} ${mx} ${my}" stroke="#fff" stroke-width=4 fill=none /><path d="M${mx} ${my}v16q0 20-18 18t-12-20" stroke="#dfe9ee" stroke-width=7 fill=none stroke-linecap=round />`;
+if(S.pha=='dung'&&q>1.2&&q<2.1)for(let n=0;n<14;n++){const a=n*.45,z=(q-1.2)*(190+n%4*60);o+=`<circle cx=${X+Math.cos(a)*z} cy=${B-60+Math.sin(a)*z*.7+(q-1.2)*(q-1.2)*170} r=${9+n%3*3} fill="${['#ffd23f','#ff5d5d','#fff','#5ee08a'][n%4]}"/>`}
+const c=$('#c');c.setAttribute('viewBox',`0 0 ${W} ${H}`);c.innerHTML=o;
+const hien=S.pha=='dung'&&q>.35?dap():S.pha=='sai'&&q<1?chu(S.chon):'';const tu=an(S.L[S.i]).replace(/\[.+?\]/,`<b>${an(hien)||'&nbsp;'}</b>`);if($('#tu').dataset.h!=tu)$('#tu').innerHTML=$('#tu').dataset.h=tu;$('#tu').className=hien?S.pha:'';
+$('#so').textContent=`Câu ${S.i+1}/${S.L.length}  |  Được ${S.dau} con cá`;window.vt=k=>{const[x,y]=vt(k);return[x*w/W-(k?-1:1)*22*r*w/W,y*h/H]}}
+let ac;function keu(l){try{ac=ac||new AudioContext;l.forEach(([f,a],n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+a;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
+const gio=()=>performance.now()/1000;let sai=0;
+function bam(k){const t=gio();if(S.pha!='doi'||t-S.t0<.6||$('#k').style.display=='flex'||$('#d').style.display=='flex')return;S.chon=k;S.t0=t;if(chu(k)==dap()){S.pha='dung';keu([[523,.35],[659,.5],[784,.65]])}else{S.pha='sai';sai++;keu([[220,0],[175,.18]])}}
+function moi(){Object.assign(S,{i:0,pha:'doi',t0:VIDEO?0:gio(),dau:0});sai=0;$('#k').style.display='none'}
+function buoc(){const t=gio(),q=t-S.t0;if(S.pha=='sai'&&q>1.1){S.pha='doi';S.t0=t-5}if(S.pha=='dung'&&q>1.9&&!S.cong){S.cong=1;S.dau++}if(S.pha=='dung'&&q>2.3){S.cong=0;if(S.i+1>=S.L.length){$('#kq').textContent=`Câu hết ${S.dau} con cá!`;$('#kq2').textContent=sai?`Có ${sai} lần chọn nhầm, cả lớp đọc lại nhé.`:'Không nhầm câu nào.';$('#k').style.display='flex';S.pha='xong'}else{S.i++;S.pha='doi';S.t0=t}}
+if(S.pha!='xong')ve(t);requestAnimationFrame(buoc)}
+if(!VIDEO){S.t0=gio();buoc();$('#c').addEventListener('pointerdown',e=>{const g=e.target.closest('.ca');if(g&&+g.dataset.k<2)bam(+g.dataset.k)});
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key=='ArrowLeft')bam(0);if(e.key=='ArrowRight')bam(1)})}
+$('#lai').onclick=$('#nua').onclick=moi;$('#doi').onclick=()=>{$('#ds').value=S.L.join('\n');$('#cap').value=S.cap.join(' ');$('#loi').textContent='';$('#d').style.display='flex'};
+$('#xong').onclick=()=>{const L=$('#ds').value.split('\n').map(x=>x.trim()).filter(Boolean),c=$('#cap').value.trim().toLowerCase().split(/[\s,]+/);if(c.length!=2||c[0]==c[1])return $('#loi').textContent='Ghi đúng hai chữ khác nhau, ví dụ: ch tr';const x=L.findIndex(l=>!c.includes((l.match(/\[(.+?)\]/)||[])[1]));if(!L.length||x>=0)return $('#loi').textContent=L.length?`Dòng ${x+1} chưa đúng: cần [${c[0]}] hoặc [${c[1]}]`:'Chưa có câu nào';S.L=L;S.cap=c;$('#d').style.display='none';moi()};
+</script></html>
